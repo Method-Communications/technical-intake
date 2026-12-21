@@ -55,8 +55,9 @@ references/
   cache-strategy.md               # Developer reference: API caching for programmatic use
 ```
 
-You need a Claude environment that supports skills, or any LLM chat that takes a system prompt.
-Nothing needs installing or signing in beyond that.
+You need a Claude environment that supports skills and offers the `show_widget` tool: `SKILL.md`
+renders every question, summary and scope lock as a card with it, and never as plain text. Nothing
+needs installing or signing in beyond that.
 
 **As a skill in Claude Code.** Clone this repo into your personal skills folder (needs `git`):
 
@@ -64,11 +65,12 @@ Nothing needs installing or signing in beyond that.
 git clone https://github.com/Method-Communications/technical-intake.git ~/.claude/skills/technical-intake
 ```
 
-**As a skill in the Claude apps.** Add it as a custom skill by uploading a zip of this folder, with
-`SKILL.md` at its top and `references/` beside it.
+**As a skill in the Claude apps.** Add it as a custom skill by uploading a zip whose top level is the
+skill folder, `technical-intake/`, holding `SKILL.md` and `references/`.
 
 **Manual.** Paste the contents of `SKILL.md` as a system prompt. Load reference files on demand as the
-interview progresses; the Reference Files table in `SKILL.md` says when to load each one.
+interview progresses; the Reference Files table in `SKILL.md` says when to load each one. In a chat
+without `show_widget` the cards cannot render, so expect to adapt the card protocol.
 
 How to tell it works: start a new conversation and say "I have an app idea". Claude should begin the
 intake interview with its first round of questions instead of answering in general terms.
@@ -77,7 +79,8 @@ intake interview with its first round of questions instead of answering in gener
 
 There are no automated tests. To check a change, run one interview end to end in a Claude
 environment with the changed skill installed, and confirm each round ends with a summary the client
-can correct and that all five outputs generate once scope is locked.
+can correct and that the outputs generate once scope is locked. The mockup is offered, not
+automatic: it generates only when the client accepts, and a decline is noted in the spec instead.
 The Pre-Flight Checklist in `SKILL.md` lists what must be true before any output generates, and a
 change to the interview should still satisfy it.
 
